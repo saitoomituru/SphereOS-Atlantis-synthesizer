@@ -1,0 +1,15 @@
+{
+  "folders": [
+    {
+      "name": "SphereOS-Atlantis-synthesizer",
+      "path": "."
+    },
+    {
+      "name": "SphereOS-Atlantis (submodule)",
+      "path": "vendor/SphereOS-Atlantis"
+    }
+  ],
+  "settings": {
+    "git.openRepositoryInParentFolders": "never"
+  }
+}
