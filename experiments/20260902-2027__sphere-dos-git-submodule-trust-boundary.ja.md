@@ -4,7 +4,7 @@
 対象Issue: `SphereOS-Atlantis-synthesizer#2`  
 関連仮説: `SphereOS-Atlantis#14 issuecomment-5496640284`  
 Execution Envelope: ChatGPT GitHub connector / Git Data API  
-結果: `PARTIAL-SUCCESS / PROVIDER-RUNTIME-NOT-TESTED`
+結果: `PARTIAL-SUCCESS / GITLINK-VERIFIED / PROVIDER-RUNTIME-NOT-TESTED`
 
 ## 目的
 
@@ -21,6 +21,14 @@ repository: saitoomituru/SphereOS-Atlantis-synthesizer
 branch: main
 head before experiment: 794178a55db12d70157d0a4eea1cf993b00d6825
 base tree: 8f57a99980891ccc68701b94b94342f7ae0e02d6
+```
+
+### Bootstrap commit
+
+```text
+commit: ef6fa3a1bd7eed3f5dbab7c953fa910032db0624
+tree: 80e565c334d17ebc137d5815fa54a8ae0c26934d
+message: [meta] bootstrap: Sphere-DOS submoduleと次世代Synthesizer計画を追加
 ```
 
 ### Atlantis dependency
@@ -55,7 +63,7 @@ pinned commit: 2fa9f9cfd8c318bdc733fed838bac7260c0b1bb1
 
 ## 操作
 
-予定するGit tree:
+Git treeへ次を追加した。
 
 ```text
 .gitmodules
@@ -66,7 +74,28 @@ docs/ROADMAP.ja.md
 experiments/20260902-2027__sphere-dos-git-submodule-trust-boundary.ja.md
 ```
 
-`.gitmodules`にはsource URLを明記し、branch追従設定は置かない。
+`.gitmodules`にはsource URLを明記し、branch追従設定は置いていない。
+
+## Commit後の機械検証
+
+bootstrap commitのtree `80e565c334d17ebc137d5815fa54a8ae0c26934d` をGit Data APIで再取得した。
+
+観測結果:
+
+```text
+path: vendor/SphereOS-Atlantis
+mode: 160000
+type: commit
+sha: 2fa9f9cfd8c318bdc733fed838bac7260c0b1bb1
+
+path: .gitmodules
+mode: 100644
+sha: 0373b4e1927b0c0091e724a5c772517351477c75
+```
+
+したがって、比較条件Bの**Git上の明示dependencyと固定revision**は機械的に成立した。
+
+これはClaude Code等のSkill discovery / registration成功を証明しない。
 
 ## MAGI三方向の短縮監査
 
@@ -101,7 +130,7 @@ README / AGENTS / experiment receipt / Issueを別棚として持ち、local gre
 | `resolver_executed` | `NOT TESTED` | このExecution Envelopeにlocal process実行面なし |
 | `registered` | `NOT TESTED` | Claude Code等のSkill registry未観測 |
 | `invoked_before_task` | `NOT TESTED` | provider実機比較が必要 |
-| `git_submodule_dependency` | `PENDING-COMMIT-VERIFY` | Git tree作成後にcommit treeを再取得する |
+| `git_submodule_dependency` | `VERIFIED` | tree `80e565c...`でmode `160000` / pinned SHA一致を再取得 |
 
 ## Interpretation / hypothesis
 
@@ -119,8 +148,7 @@ Git submoduleは、symbolic linkよりGit provenanceとdependencyをsuperproject
 
 ## 次のgate
 
-1. commit後のtreeを取得し、gitlink mode / SHAを検証する
-2. local cloneで`git submodule update --init --recursive`
-3. Claude Code等で同一taskを条件A/Bへ流す
-4. `discovered / read / resolver_executed / registered / invoked_before_task`を独立記録する
-5. 結果を`SphereOS-Atlantis#14`へ追記する
+1. local cloneで`git submodule update --init --recursive`
+2. Claude Code等で同一taskを条件A/Bへ流す
+3. `discovered / read / resolver_executed / registered / invoked_before_task`を独立記録する
+4. provider実機結果を`SphereOS-Atlantis#14`へ追記する
