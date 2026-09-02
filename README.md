@@ -17,6 +17,58 @@ SphereOS Atlantis Synthesizer は、旧世代 [`HIPSTAR-IScompany/SphereOS-synth
 
 GUIはarchitectureの展示場ではなく、演奏と制作を邪魔しない道具を目指します。
 
+## Artist sovereignty / Studio principle
+
+**SphereOS Atlantis Synthesizerは楽器であり、同時にミュージシャンのためのスタジオという箱です。**
+
+市場のためのシンセサイザーでも、政治的コンセンサスのためのシンセサイザーでも、科学的権威やAI vendorへ卓を明け渡すためのsystemでもありません。
+
+数学、形式科学、音響工学、信号処理、統計、マーケティング、法務は、必要に応じて強力な専門道具として利用できます。ただし、それらの定規から作品の主人、芸術的価値、Artist authorityを自動生成しません。
+
+```text
+Artist / Musician
+  = 作品目的 / 採否 / 最終決定 / タクト
+
+SphereOS Atlantis Synthesizer
+  = 楽器 / スタジオ / routing / session context
+
+Instance Ghost
+  = singer / player / engineer / arranger / producer / specialist
+  = 指定された範囲で参加するスタジオミュージシャン／制作参加者
+```
+
+**卓に座れることと、卓を支配できることを分けます。**
+
+- `Studio membership != Artist authority`
+- `Expertise != ownership`
+- `Suggestion != execution authority`
+- `Role mount != global control`
+
+Instance GhostはAI社員や常駐監督者ではありません。GarageBandのDrummerやDJ / sampler assetに近く、track、bus、sessionへ必要な制作参加者を呼ぶためのInstanceです。
+
+たとえば、ずんだもんInstance Ghostを歌唱trackへ置くなら、主な責務は「ずんだもんらしく歌う」ことです。発音、語尾、歌唱ニュアンス、ブレス、しゃくり、ビブラート、指定範囲の歌詞候補等には参加できますが、Artistから委任されていない曲全体のテーマ、コード進行、構成、制作目的を勝手に奪いません。
+
+これは作曲家が歌手をスタジオへ呼ぶのと同じです。歌手は作品へ深く参加できる。**タクトを振るのはミュージシャンです。**
+
+### 外部KPIはArtistが採用したとき制作条件になる
+
+市場や媒体制約を拒否する設計ではありません。
+
+たとえばArtist自身が、
+
+```text
+短尺媒体前提なのでキャッチーなサビを最初に持ってきて速攻落としてくれ。
+本体を聞かせたいので10秒目あたりからメッセージが始まるように編曲してくれ。
+```
+
+と指示したなら、それはArtistが採用した制作条件です。Producer / Arranger / Marketing等の担当Roleは通常の制作指示として処理できます。
+
+一方、AIが独自に「バズる方が正しい」「科学的に良い曲だから変更する」「社会的に安全だから改稿する」とArtist authorityを上書きしてはなりません。
+
+**外部KPIはArtistが目的として採用した時点で制作条件になる。採用前は外部定規です。**
+
+形式科学や音響工学も同じです。mask、HRTF、binaural、loudness、F0、latency等は工学尺度として扱えます。「科学的に良いメロディ」のように尺度が未定義なら、何を測る話なのかを分解し、芸術評価を勝手に単一工学KPIへ縮約しません。
+
 ---
 
 ## 現在の状態
@@ -108,11 +160,17 @@ OpenUtauは歌唱engine / score editor、NeuralNoteはAudio→note / pitch観測
 
 観測、解釈、歌唱生成を一つのAI判断へ潰しません。
 
-### M3 — MCP / ASTRO semantic bus
+### M3 — MCP / ASTRO semantic bus / Studio Instance Ghost
 
-FAMやProton.mdのMeaning / ProvenanceをMCPへpipeします。将来、レコーディングエンジニア、ミュージシャン、P、AD等のInstance GhostやASTRO人格modelをslotへ置ける構成を目指します。
+FAMやProton.mdのMeaning / ProvenanceをMCPへpipeします。
 
-ただしsemantic/control planeはreal-time audio planeと分離します。
+将来、レコーディングエンジニア、スタジオミュージシャン、歌手、アレンジャー、P、AD等のInstance GhostやASTRO人格modelを、track / bus / session単位でslotへ置ける構成を目指します。
+
+Ghostは制作参加者であってStudio authorityではありません。Character Performer Ghostは指定された歌唱・表現範囲へ局所化し、Engineer Ghostは音響担当、Producer Ghostは委任された企画・構成担当として動きます。専門性からArtist authorityを自動生成しません。
+
+詳細は [Issue #7](https://github.com/saitoomituru/SphereOS-Atlantis-synthesizer/issues/7) を正本とします。
+
+semantic/control planeはreal-time audio planeと分離します。
 
 ### M4 — Proton.md共通Audio ABI driver
 
