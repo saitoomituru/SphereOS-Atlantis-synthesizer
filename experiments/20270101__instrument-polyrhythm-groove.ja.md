@@ -57,3 +57,7 @@ M2採譜観測とM3 Arranger / Player Ghostの接点。LLM/MCP待ちをリアル
 2. 楽器別格子、アクセント、swing、gate、microtimingの独立試験。
 3. Artistの比較聴取（元版/分離のみ/格子適用/位相回転）。採否と主観を別記録。
 4. DAW import/export と音源固有のアタック・余韻を検証。既存OSS再利用を先に調査。
+
+## 格納範囲 / handoff
+
+PRにはArtistが評価した分離結果の187.5 BPM版を収録。原採譜と120 BPM比較版は手元保管であり、このPRには未収録。Git blob SHA `ea84973687fa2c25670ed318b1dbcf79cc466839` を手元の実ファイルと照合済み。途中でbase treeを指定できなかったコミットが生じたが、次のコミットで基準treeを復元し、mainとの差分が実験票とMIDIの追加のみであることを確認した。mainおよびsubmodule pinは変更しない。
